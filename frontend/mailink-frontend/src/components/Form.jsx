@@ -17,8 +17,10 @@ const Form = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Store form data in localStorage
+    localStorage.setItem("formData", JSON.stringify(formData));
     try {
-      const response = await fetch("http://localhost:8000/submit-form", {
+  const response = await fetch("http://127.0.0.1:8000/submit-form", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
@@ -35,12 +37,14 @@ const Form = () => {
 
   return (
     <form onSubmit={handleSubmit} style={{
-      maxWidth: "400px",
-      margin: "100px auto",
-      padding: "2rem",
+      width: "50vw", 
+      minWidth: "350px", 
+      maxWidth: "800px", 
+      margin: "60px auto",
+      padding: "3rem",
       background: "#f5f5f5",
-      borderRadius: "8px",
-      boxShadow: "0 2px 8px rgba(0,0,0,0.05)"
+      borderRadius: "12px",
+      boxShadow: "0 4px 16px rgba(0,0,0,0.08)"
     }}>
       <h2 style={{ textAlign: "center", marginBottom: "1rem" }}>Contact Form</h2>
       <div style={{ marginBottom: "1rem" }}>
